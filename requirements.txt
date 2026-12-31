@@ -1,0 +1,8 @@
+numpy
+pandas
+matplotlib
+scipy
+shapely>=2.0
+numba
+tqdm
+ipython
