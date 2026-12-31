@@ -2,128 +2,148 @@
 
 ## 1. Project Overview
 
-This project is part of the **Proof of Concept (PoC) module – M2 CSC, ENS Paris-Saclay, 2026–2027**.
+This project is part of the **Proof of Concept (PoC) module — M2 CSC, ENS Paris-Saclay, 2026–2027**.
 
-It focuses on the implementation and experimental evaluation of optimization algorithms for mobile robot path planning.
-
-The project is based on the research paper:
-
-**Li, G. S., & Chou, W. S. (2018).** *Path planning for mobile robot using self-adaptive learning particle swarm optimization.* Science China Information Sciences, 61, 052204.
+Its purpose is to reproduce the main experimental methodology of Li and Chou (2018) for mobile robot path planning using GA, PSO and SLPSO.
 
 ## 2. Objectives
 
-The main objectives are:
-
-- Understand the mobile robot path planning problem.
 - Model a 2D environment containing obstacles.
-- Implement a multi-objective path evaluation function.
-- Implement Genetic Algorithm (GA).
-- Implement Particle Swarm Optimization (PSO).
-- Implement Self-adaptive Learning Particle Swarm Optimization (SLPSO).
-- Compare the performance of the three algorithms.
-- Analyze the quality, convergence and robustness of the generated paths.
+- Implement GA, PSO and SLPSO.
+- Generate collision-free trajectories.
+- Create an experimental dataset.
+- Compare algorithm performance and convergence.
+- Apply Ferguson Splines for trajectory smoothing.
+- Compare the obtained results with the original article.
 
-## 3. Optimization Criteria
+## 3. Objective Function
 
-The path planning problem considers three main objectives:
+The optimization considers three criteria:
 
-1. **Path length:** minimize the total distance travelled.
-2. **Collision risk:** reduce the risk of collision with obstacles.
-3. **Path smoothness:** generate smooth trajectories.
+- **L:** Path length.
+- **R:** Collision risk.
+- **S:** Path smoothness.
 
-## 4. Algorithms
+$$J = 0.6L + 0.3R + 0.1S$$
 
-| Algorithm | Description |
+The objective is to minimize the global cost while satisfying collision constraints.
+
+## 4. Experimental Dataset
+
+Since the original article does not provide a complete raw dataset, experimental data were generated using Python.
+
+| Parameter | Value |
 |---|---|
-| GA | Genetic Algorithm |
-| PSO | Particle Swarm Optimization |
-| SLPSO | Self-adaptive Learning Particle Swarm Optimization |
+| Environment | 12 × 12 m |
+| Start / Goal | (1, 1) / (11, 11) |
+| Population size | 30 |
+| Maximum iterations | 150 |
+| Dimensions | 5, 10, 15, 20, 25, 30 |
+| Algorithms | GA, PSO, SLPSO |
+| Runs per configuration | 50 |
+| Independent experiments | 900 |
 
-The objective is to evaluate their performance under comparable experimental conditions.
+The dataset contains the algorithm, dimension, random seed, fitness, length, collision risk, smoothness, validity, execution time, iterations, trajectories and convergence history.
 
-## 5. Technologies and Tools
+Two stopping policies are recorded: ArticleStop and Fixed150. The main analysis uses ArticleStop.
 
-- Python
-- Jupyter Notebook
-- NumPy
-- Pandas
-- Matplotlib
-- SciPy
-- Git
-- GitHub
+[Experimental dataset](results/V05/05_reproduction_dataset.csv)
 
-## 6. Project Structure
+## 5. Project Versions
+
+| Version | Description |
+|---|---|
+| V01 | Environment modeling and preliminary experiments |
+| V02 | First article reproduction |
+| V03 | Improved feasibility and Ferguson Splines |
+| V04 | Simplified implementation |
+| V05 | Improved reproduction and final implementation |
+
+**V05 is the final version of the project.**
+
+## 6. Repository Structure
 
 ```text
 slpso-mobile-robot-path-planning/
-├── config/
-├── data/
 ├── notebooks/
-├── src/
-│   ├── environment/
-│   ├── algorithms/
-│   ├── optimization/
-│   ├── experiments/
-│   └── visualization/
-├── tests/
+│   ├── 01_environment.ipynb
+│   ├── 02_article_reproduction.ipynb
+│   ├── 03_improved_reproduction.ipynb
+│   ├── 04_simplified_implementation.ipynb
+│   └── 05_simplified_article_reproduction.ipynb
 ├── results/
-└── report/
+│   ├── V02/
+│   ├── V03/
+│   ├── V04/
+│   └── V05/
+├── report/
+│   └── rapport_final.md
+├── requirements.txt
+└── README.md
 ```
 
-See the repository folders for the implementation, experiments, tests and documentation.
+V01 preliminary results are stored directly in `results/`.
 
-## 7. Installation
+## 7. Tools and Technologies
+
+Python, Google Colab, Jupyter Notebook, NumPy, Pandas,
+Matplotlib, SciPy, Shapely, Numba, Git, GitHub and Markdown.
+
+## 8. Execution
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/slpso-mobile-robot-path-planning.git
+git clone https://github.com/titriwalieddine/slpso-mobile-robot-path-planning.git
 cd slpso-mobile-robot-path-planning
-```
-
-Install the required dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-## 8. Execution
+Using Google Colab:
 
-The project will be developed progressively.
+1. Open the V05 notebook.
+2. Import the experimental dataset.
+3. Set `RUN_EXPERIMENTS = False`.
+4. Execute all cells in order.
 
-Jupyter notebooks will be used to explore the environment, validate the objective function, implement the algorithms and analyze the experimental results.
+Set `RUN_EXPERIMENTS = True` to regenerate the experimental dataset.
 
-The final implementation will be available in the `src/` directory.
+## 9. Results
 
-## 9. Experimental Evaluation
+The final implementation provides 900 valid trajectories under
+the ArticleStop policy according to the implemented collision model.
 
-The algorithms will be evaluated and compared using criteria such as:
+The main experimental methodology of the article is reproduced,
+although numerical differences remain due to modeling and
+implementation assumptions.
 
-- Best objective value
-- Path length
-- Collision risk
-- Path smoothness
-- Convergence behavior
-- Execution time
-- Robustness across repeated experiments
+- [Final notebook](notebooks/05_simplified_article_reproduction.ipynb)
+- [Experimental results](results/V05/)
+- [Final report](report/rapport_final.md)
 
-Experimental results will be stored in `results/`.
+## 10. Version Control and AI Assistance
 
-## 10. Version Control
+Git and GitHub are used for version control and development tracking.
 
-Git is used for local version control, while GitHub hosts the remote repository.
+AI was used to assist with article understanding, implementation,
+debugging and documentation.
 
-Development will be organized through regular commits to track changes, preserve previous versions and facilitate collaboration.
+## 11. Reference
 
-## 11. References
+Li, G. S., & Chou, W. S. (2018).
+*Path planning for mobile robot using self-adaptive learning particle
+swarm optimization.*
 
-Li, G. S., & Chou, W. S. (2018). *Path planning for mobile robot using self-adaptive learning particle swarm optimization*. Science China Information Sciences, 61, 052204.
+Science China Information Sciences, 61, 052204.
 
 https://doi.org/10.1007/s11432-016-9115-2
 
 ---
 
-**Academic Project:** Proof of Concept (PoC)  
-**Program:** M2 Industrie du Futur et Systèmes Intelligents – Commande des Systèmes Critiques (CSC)  
-**Institution:** ENS Paris-Saclay  
+**Author:** Wali Eddine TITRI
+
+**Program:** M2 — Commande des Systèmes Critiques (CSC)
+
+**Institution:** ENS Paris-Saclay
+
 **Academic Year:** 2026–2027
